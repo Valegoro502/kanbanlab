@@ -1,0 +1,246 @@
+/* =====================================================================
+   KanbanLab - Estilos
+   ===================================================================== */
+:root {
+  --fondo: #f1f5f9;
+  --superficie: #ffffff;
+  --columna: #e2e8f0;
+  --texto: #0f172a;
+  --texto-suave: #64748b;
+  --borde: #cbd5e1;
+  --primario: #4f46e5;
+  --primario-hover: #4338ca;
+  --peligro: #dc2626;
+  --baja: #16a34a;
+  --media: #d97706;
+  --alta: #dc2626;
+  --radio: 10px;
+  --sombra: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* ---------- Controles generales ---------- */
+select, input, textarea {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: inherit;
+}
+textarea { resize: vertical; }
+
+.btn {
+  font: inherit;
+  padding: 8px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  cursor: pointer;
+}
+.btn:hover { background: var(--fondo); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primario { background: var(--primario); border-color: var(--primario); color: #fff; }
+.btn-primario:hover { background: var(--primario-hover); }
+.btn-peligro { color: var(--peligro); }
+
+.btn-icono {
+  border: none;
+  background: transparent;
+  color: var(--texto-suave);
+  font-size: 1rem;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn-icono:hover { background: rgba(15, 23, 42, 0.08); color: var(--texto); }
+
+.oculto-visual {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- Barra superior ---------- */
+.barra-superior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 24px;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+}
+.logo { margin: 0; font-size: 1.4rem; }
+.logo span { color: var(--primario); }
+.selector-tablero { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.barra-herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px 0;
+}
+.barra-herramientas h2 { margin: 0; }
+.descripcion { margin: 4px 0 0; color: var(--texto-suave); }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- Tablero y columnas ---------- */
+.tablero {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 24px 24px;
+  overflow-x: auto;
+}
+
+.columna {
+  flex: 0 0 290px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 190px);
+  padding: 12px;
+  background: var(--columna);
+  border-radius: var(--radio);
+}
+.columna-cabecera { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+.columna-titulo { flex: 1; margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
+.contador {
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  background: var(--superficie);
+  border-radius: 999px;
+}
+
+/* Zona donde se sueltan las tarjetas */
+.lista-tarjetas {
+  flex: 1;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px;
+  overflow-y: auto;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+.lista-tarjetas.sobre {
+  background: rgba(79, 70, 229, 0.1);
+  outline: 2px dashed var(--primario);
+}
+
+.btn-agregar-tarjeta {
+  margin-top: 10px;
+  padding: 8px;
+  font: inherit;
+  text-align: left;
+  color: var(--texto-suave);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-agregar-tarjeta:hover { background: rgba(15, 23, 42, 0.08); color: var(--texto); }
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+  padding: 10px 12px;
+  background: var(--superficie);
+  border-left: 4px solid var(--media);
+  border-radius: 8px;
+  box-shadow: var(--sombra);
+  cursor: grab;
+}
+.tarjeta:hover { box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15); }
+.tarjeta:focus-visible { outline: 2px solid var(--primario); outline-offset: 2px; }
+.tarjeta.arrastrando { opacity: 0.4; }
+
+.etiqueta-prioridad {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--media);
+  border-radius: 999px;
+}
+.prioridad-baja { border-left-color: var(--baja); }
+.prioridad-baja .etiqueta-prioridad { background: var(--baja); }
+.prioridad-alta { border-left-color: var(--alta); }
+.prioridad-alta .etiqueta-prioridad { background: var(--alta); }
+
+.tarjeta-titulo { margin: 6px 0 4px; font-size: 0.95rem; overflow-wrap: anywhere; }
+.tarjeta-descripcion {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.tarjeta-fecha { font-size: 0.78rem; color: var(--texto-suave); }
+.tarjeta-fecha.vencida { color: var(--alta); font-weight: 600; }
+
+.estado-vacio { margin: 80px auto; text-align: center; color: var(--texto-suave); }
+
+/* ---------- Ventanas modales ---------- */
+dialog {
+  width: min(440px, 92vw);
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+}
+dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+dialog form { display: flex; flex-direction: column; gap: 12px; padding: 20px; }
+dialog h3 { margin: 0 0 4px; }
+dialog label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; font-weight: 500; }
+.fila { display: flex; gap: 12px; }
+.fila > label { flex: 1; }
+.acciones { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.acciones .btn-peligro { margin-right: auto; }
+
+/* ---------- Aviso flotante ---------- */
+.aviso {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  padding: 10px 18px;
+  color: #fff;
+  background: var(--texto);
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.aviso.visible { opacity: 1; transform: translate(-50%, 0); }
+.aviso.error { background: var(--peligro); }
+
+/* ---------- Pantallas chicas (celular) ---------- */
+@media (max-width: 640px) {
+  .barra-superior, .barra-herramientas, .tablero { padding-left: 12px; padding-right: 12px; }
+  .tablero { flex-direction: column; align-items: stretch; }
+  .columna { flex-basis: auto; max-height: none; }
+}

@@ -1,0 +1,9 @@
+# Entorno virtual de Python
+.venv/
+
+# Archivos generados por Python
+__pycache__/
+*.pyc
+
+# Base de datos local (se crea sola al iniciar la app)
+*.db

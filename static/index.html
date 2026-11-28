@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KanbanLab</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- ===== Barra superior: selector y acciones de tableros ===== -->
+  <header class="barra-superior">
+    <h1 class="logo">Kanban<span>Lab</span></h1>
+    <div class="selector-tablero">
+      <label for="select-tablero" class="oculto-visual">Tablero actual</label>
+      <select id="select-tablero"></select>
+      <button id="btn-editar-tablero" class="btn">Editar</button>
+      <button id="btn-eliminar-tablero" class="btn btn-peligro">Eliminar</button>
+      <button id="btn-nuevo-tablero" class="btn btn-primario">+ Nuevo tablero</button>
+    </div>
+  </header>
+
+  <!-- ===== Título del tablero, buscador y filtros ===== -->
+  <section id="barra-herramientas" class="barra-herramientas">
+    <div>
+      <h2 id="titulo-tablero"></h2>
+      <p id="descripcion-tablero" class="descripcion"></p>
+    </div>
+    <div class="filtros">
+      <label for="filtro-texto" class="oculto-visual">Buscar tarjetas</label>
+      <input type="search" id="filtro-texto" placeholder="Buscar tarjetas...">
+      <label for="filtro-prioridad" class="oculto-visual">Filtrar por prioridad</label>
+      <select id="filtro-prioridad">
+        <option value="">Todas las prioridades</option>
+        <option value="alta">Prioridad alta</option>
+        <option value="media">Prioridad media</option>
+        <option value="baja">Prioridad baja</option>
+      </select>
+      <button id="btn-nueva-columna" class="btn">+ Columna</button>
+    </div>
+  </section>
+
+  <!-- ===== Tablero: aquí JavaScript dibuja columnas y tarjetas ===== -->
+  <main id="tablero" class="tablero"></main>
+
+  <div id="estado-vacio" class="estado-vacio" hidden>
+    <p>Todavía no tenés tableros.</p>
+    <button id="btn-crear-primero" class="btn btn-primario">Crear mi primer tablero</button>
+  </div>
+
+  <!-- Mensaje flotante de confirmación / error -->
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <!-- ===== Plantillas HTML que JavaScript clona para cada columna y tarjeta ===== -->
+  <template id="tpl-columna">
+    <section class="columna">
+      <header class="columna-cabecera">
+        <h3 class="columna-titulo"></h3>
+        <span class="contador"></span>
+        <button class="btn-icono" data-accion="renombrar" title="Renombrar columna">✎</button>
+        <button class="btn-icono" data-accion="eliminar" title="Eliminar columna">✕</button>
+      </header>
+      <div class="lista-tarjetas"></div>
+      <button class="btn-agregar-tarjeta">+ Agregar tarjeta</button>
+    </section>
+  </template>
+
+  <template id="tpl-tarjeta">
+    <article class="tarjeta" draggable="true" tabindex="0">
+      <span class="etiqueta-prioridad"></span>
+      <h4 class="tarjeta-titulo"></h4>
+      <p class="tarjeta-descripcion"></p>
+      <span class="tarjeta-fecha"></span>
+    </article>
+  </template>
+
+  <!-- ===== Ventanas modales (formularios) ===== -->
+  <dialog id="dialog-tablero">
+    <form id="form-tablero">
+      <h3 id="dialog-tablero-titulo">Nuevo tablero</h3>
+      <label>Nombre
+        <input name="nombre" required maxlength="100" autocomplete="off">
+      </label>
+      <label>Descripción
+        <textarea name="descripcion" maxlength="500" rows="3"></textarea>
+      </label>
+      <div class="acciones">
+        <button type="button" class="btn" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn btn-primario">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-columna">
+    <form id="form-columna">
+      <h3 id="dialog-columna-titulo">Nueva columna</h3>
+      <label>Título
+        <input name="titulo" required maxlength="50" autocomplete="off">
+      </label>
+      <div class="acciones">
+        <button type="button" class="btn" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn btn-primario">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-tarjeta">
+    <form id="form-tarjeta">
+      <h3 id="dialog-tarjeta-titulo">Nueva tarjeta</h3>
+      <label>Título
+        <input name="titulo" required maxlength="100" autocomplete="off">
+      </label>
+      <label>Descripción
+        <textarea name="descripcion" maxlength="500" rows="3"></textarea>
+      </label>
+      <div class="fila">
+        <label>Prioridad
+          <select name="prioridad">
+            <option value="baja">Baja</option>
+            <option value="media">Media</option>
+            <option value="alta">Alta</option>
+          </select>
+        </label>
+        <label>Fecha límite
+          <input type="date" name="fecha_limite">
+        </label>
+      </div>
+      <!-- Alternativa al Drag & Drop (útil con teclado o en el celular) -->
+      <label id="campo-columna">Columna
+        <select name="columna"></select>
+      </label>
+      <div class="acciones">
+        <button type="button" id="btn-eliminar-tarjeta" class="btn btn-peligro">Eliminar</button>
+        <button type="button" class="btn" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn btn-primario">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
