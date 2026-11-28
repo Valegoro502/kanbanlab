@@ -154,4 +154,4 @@ El detalle completo de los **16 casos automáticos** y los **9 escenarios funcio
 
 ## 7. Despliegue en la Nube
 
-La guía detallada para publicar este repositorio gratis en **PythonAnywhere** paso a paso se encuentra en **[docs/DESPLIEGUE_PYTHONANYWHERE.md](docs/DESPLIEGUE_PYTHONANYWHERE.md)**.
+El despliegue en la nube se va a hacer con PythonAnywhere.com
