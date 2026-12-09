@@ -4,6 +4,9 @@
 
 Trabajo final desarrollado para la asignatura **Prácticas de Laboratorio** — *Tecnicatura en Programación de Computadoras (Plan 560), Universidad de Belgrano*.
 
+- **Aplicación online en vivo:** [https://valegoro502.pythonanywhere.com/](https://valegoro502.pythonanywhere.com/)
+- **Repositorio de código:** [https://github.com/Valegoro502/kanbanlab](https://github.com/Valegoro502/kanbanlab)
+
 ![Vista general de KanbanLab](docs/captura_tablero.png)
 
 ---
@@ -30,7 +33,7 @@ El sistema implementa una arquitectura cliente-servidor en **3 capas** bien dife
 | **Presentación (Frontend GUI)** | HTML5, CSS3, JavaScript puro (*Vanilla JS*) | Renderizado dinámico del DOM, ventanas modales nativas `<dialog>`, API estándar HTML5 *Drag & Drop* y consumo asíncrono mediante `fetch()`. |
 | **Negocio / Controladores (Backend)** | Python 3 + Flask (`3.1.3`) | Exposición de API REST en formato JSON, validación de datos de entrada y manejo uniforme de códigos de estado HTTP (`200`, `201`, `400`, `404`). |
 | **Persistencia (Base de Datos)** | SQLite 3 (Relacional en 3FN) | Almacenamiento transaccional (`COMMIT`/`ROLLBACK`) con integridad referencial activa (`ON DELETE CASCADE`) a través de la clase repositorio `GestorBaseDatos`. |
-| **Despliegue Cloud** | PythonAnywhere (WSGI) | Publicación web accesible mediante HTTPS utilizando el conector estándar `wsgi.py`. |
+| **Despliegue Cloud** | PythonAnywhere (WSGI) | Publicación web activa en [https://valegoro502.pythonanywhere.com/](https://valegoro502.pythonanywhere.com/) mediante el conector estándar `wsgi.py`. |
 
 ### Herramientas de desarrollo y declaración de uso de IA
 - **Control de versiones:** Git y GitHub.
@@ -85,7 +88,6 @@ kanbanlab/
 └── docs/
     ├── DIAGRAMAS_UML.md          # Modelado completo del sistema en Mermaid/UML
     ├── PRUEBAS.md                # Reporte detallado de pruebas automáticas y funcionales
-    ├── DESPLIEGUE_PYTHONANYWHERE.md # Guía paso a paso de publicación en la nube
     └── captura_tablero.png       # Evidencia visual de la interfaz en ejecución
 ```
 
@@ -154,4 +156,5 @@ El detalle completo de los **16 casos automáticos** y los **9 escenarios funcio
 
 ## 7. Despliegue en la Nube
 
-La guía detallada para publicar este repositorio gratis en **PythonAnywhere** paso a paso se encuentra en **[docs/DESPLIEGUE_PYTHONANYWHERE.md](docs/DESPLIEGUE_PYTHONANYWHERE.md)**.
+La aplicación se encuentra desplegada en **PythonAnywhere** y accesible públicamente mediante HTTPS en:
+- **[https://valegoro502.pythonanywhere.com/](https://valegoro502.pythonanywhere.com/)**
